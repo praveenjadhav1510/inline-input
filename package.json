@@ -1,0 +1,55 @@
+{
+  "name": "inline-input",
+  "displayName": "Inline Input for Jupyter",
+  "description": "Answer input() below the notebook cell, like Colab",
+  "version": "0.1.1",
+  "publisher": "praveenjadhav",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onRenderer:inline-input-renderer"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "inlineInput.enable",
+        "title": "Inline Input: Enable"
+      },
+      {
+        "command": "inlineInput.disable",
+        "title": "Inline Input: Disable"
+      }
+    ],
+    "notebookRenderer": [
+      {
+        "id": "inline-input-renderer",
+        "displayName": "Inline Input",
+        "entrypoint": "./src/renderer.js",
+        "mimeTypes": [
+          "application/vnd.inline-input+json"
+        ],
+        "requiresMessaging": "always"
+      }
+    ]
+  },
+  "icon": "icon.png",
+  "categories": [
+    "Notebooks",
+    "Other"
+  ],
+  "keywords": [
+    "jupyter",
+    "notebook",
+    "input",
+    "python",
+    "colab"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/praveenjadhav1510/inline-input.git"
+  }
+}
