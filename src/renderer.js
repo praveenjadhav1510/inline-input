@@ -1,6 +1,6 @@
 export function activate(context) {
   const pending = new Map(); // token -> show error
-  context.onDidReceiveMessage?.((m) => pending.get(m.token)?.(m.error));
+  context.onDidReceiveMessage?.((m) => pending.get(m.token)?.(m));
   return {
     renderOutputItem(item, element) {
       const data = item.json();
@@ -25,7 +25,11 @@ export function activate(context) {
       const error = document.createElement('span');
       error.style.color = 'var(--vscode-errorForeground,#c00)';
       row.append(field, error);
-      pending.set(data.token, (text) => { error.textContent = text; field.disabled = false; });
+      pending.set(data.token, (m) => {
+        error.textContent = m.error;
+        if (m.fatal) { field.disabled = true; pending.delete(data.token); }
+        else { field.disabled = false; field.focus(); }
+      });
       field.addEventListener('keydown', (e) => {
         e.stopPropagation(); // keep notebook shortcuts from firing while typing
         if (e.key !== 'Enter' || e.isComposing) return;

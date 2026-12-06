@@ -17,3 +17,8 @@ Run **Inline Input: Enable** to turn it back on.
 - Python kernels using the default IPython profile
 - `getpass()` still uses the top bar
 - Separate remote Jupyter servers are not supported
+
+## Troubleshooting
+- Run **Inline Input: Show Log** from the Command Palette to see what happened.
+- If the box says it could not reach the kernel, press Enter to retry. If it keeps failing, click **Interrupt** and run the cell again.
+- Only one copy of this extension should be installed. The extension warns you if it finds another.

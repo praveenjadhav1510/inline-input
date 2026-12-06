@@ -2,7 +2,7 @@
   "name": "inline-input",
   "displayName": "Inline Input for Jupyter",
   "description": "Answer input() below the notebook cell, like Colab",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "praveenjadhav",
   "license": "MIT",
   "engines": {
@@ -22,6 +22,10 @@
       {
         "command": "inlineInput.disable",
         "title": "Inline Input: Disable"
+      },
+      {
+        "command": "inlineInput.showLog",
+        "title": "Inline Input: Show Log"
       }
     ],
     "notebookRenderer": [
